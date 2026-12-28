@@ -3,10 +3,6 @@ import { useState } from 'react';
 export default function DocsPage() {
   const [lang, setLang] = useState('en'); // 'en' for English, 'ur' for Roman Urdu
 
-  const toggleLang = () => {
-    setLang(lang === 'en' ? 'ur' : 'en');
-  };
-
   return (
     <div style={{ padding: 24, maxWidth: '800px', margin: '0 auto' }}>
       <h1 style={{ textAlign: 'center' }}>VisionDraft</h1>
@@ -50,7 +46,7 @@ export default function DocsPage() {
             <li>🗑️ Delete selected shapes or clear all</li>
           </ul>
         </>
-      )
+      )}
 
       {lang === 'ur' && (
         <>

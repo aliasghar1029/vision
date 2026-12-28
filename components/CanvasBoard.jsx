@@ -1,6 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { jsPDF } from 'jspdf';
-import { html2canvas } from 'html2canvas';
 
 const COLORS = [
   '#ef4444', '#f97316', '#f59e0b', '#22c55e',
@@ -24,7 +22,6 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
   const [currentShape, setCurrentShape] = useState(null);
   const dragRef = useRef(null);
 
-  // Get coordinates relative to container
   const getPos = (e) => {
     const rect = containerRef.current.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -90,10 +87,10 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
       const shape = currentShape;
       if (shape.type === 'arrow') {
         if (shape.x1 !== shape.x2 || shape.y1 !== shape.y2) {
-          setShapes((prev) => [...prev, shape]);
+          setShapes(prev => [...prev, shape]);
         }
       } else if (shape.width > 5 && shape.height > 5) {
-        setShapes((prev) => [...prev, shape]);
+        setShapes(prev => [...prev, shape]);
       }
       setCurrentShape(null);
       dragRef.current = null;
@@ -102,10 +99,7 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
 
   const exportPDF = async () => {
     if (!containerRef.current) return;
-    const canvas = await html2canvas(containerRef.current, {
-      backgroundColor: '#ffffff',
-      scale: 2
-    });
+    const canvas = await html2canvas(containerRef.current, { backgroundColor: '#ffffff', scale: 2 });
     const imgData = canvas.toDataURL('image/png');
     const orientation = canvas.width > canvas.height ? 'l' : 'p';
     const pdf = new jsPDF({
@@ -119,10 +113,7 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
 
   const exportPNG = async () => {
     if (!containerRef.current) return;
-    const canvas = await html2canvas(containerRef.current, {
-      backgroundColor: '#ffffff',
-      scale: 2
-    });
+    const canvas = await html2canvas(containerRef.current, { backgroundColor: '#ffffff', scale: 2 });
     const link = document.createElement('a');
     link.download = 'visiondraft-diagram.png';
     link.href = canvas.toDataURL('image/png');
@@ -292,7 +283,6 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
 
   return (
     <div className="relative w-full h-full bg-white overflow-auto" style={{ minHeight: 300 }}>
-      {/* Toolbar */}
       <div style={{ padding: 8, borderBottom: '1px solid #ddd', display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
         {SHAPE_TYPES.map((t) => (
           <button
@@ -322,27 +312,13 @@ export default function CanvasBoard({ shapes, setShapes, selectedId, setSelected
           <>
             <button
               onClick={exportPDF}
-              style={{
-                padding: '4px 10px',
-                fontSize: 12,
-                border: '1px solid #3b82f6',
-                background: '#eff6ff',
-                marginLeft: 4,
-                cursor: 'pointer'
-              }}
+              style={{ padding: '4px 10px', fontSize: 12, border: '1px solid #3b82f6', background: '#eff6ff', marginLeft: 4, cursor: 'pointer' }}
             >
               📄 PDF
             </button>
             <button
               onClick={exportPNG}
-              style={{
-                padding: '4px 10px',
-                fontSize: 12,
-                border: '1px solid #10b981',
-                background: '#d1fae5',
-                marginLeft: 4,
-                cursor: 'pointer'
-              }}
+              style={{ padding: '4px 10px', fontSize: 12, border: '1px solid #10b981', background: '#d1fae5', marginLeft: 4, cursor: 'pointer' }}
             >
               📸 PNG
             </button>
